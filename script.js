@@ -1,25 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
     const hamburger = document.querySelector('.hamburger');
     const navbar = document.querySelector('.navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-    // Toggle class 'active' pada navbar saat hamburger diklik
+    // HAMBURGER
     hamburger.addEventListener('click', () => {
         navbar.classList.toggle('active');
     });
 
-    // Optional: Menutup menu saat link diklik (khusus untuk mobile)
-    const navLinks = document.querySelectorAll('.nav-link');
-    
+    // HANDLE SEMUA LINK (TERMASUK DROPDOWN)
     navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            // Cek apakah layar adalah mobile (lebar < 768px)
+        link.addEventListener('click', (e) => {
+            const parent = link.parentElement;
+
+            // ✅ kalau dropdown → toggle saja
+            if (parent.classList.contains('dropdown')) {
+                e.preventDefault();
+                parent.classList.toggle('active');
+                return;
+            }
+
+            // ✅ kalau link biasa → tutup navbar (mobile)
             if (window.innerWidth <= 768) {
                 navbar.classList.remove('active');
             }
         });
     });
+
+    // ✅ klik di luar dropdown → tutup dropdown
+    document.addEventListener('click', (e) => {
+        const dropdown = document.querySelector('.dropdown');
+
+        if (dropdown && !dropdown.contains(e.target)) {
+            dropdown.classList.remove('active');
+        }
+    });
 });
 
+//
 /* Animasi muncul saat scroll */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -60,3 +78,5 @@ if (Math.random() > 0.5) {
 
 // warna lebih hidup
 span.style.background = `rgba(255,255,255,${Math.random()})`;
+
+

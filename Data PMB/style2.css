@@ -97,7 +97,7 @@ ul {
     border-radius: 5px;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown.active .dropdown-content {
     display: block;
 }
 

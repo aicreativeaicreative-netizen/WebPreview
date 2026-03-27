@@ -97,7 +97,7 @@ ul {
     border-radius: 5px;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown.active .dropdown-content {
     display: block;
 }
 
@@ -115,6 +115,19 @@ ul {
     font-size: 1.5rem;
     cursor: pointer;
 }
+
+/* Tambahan Navbar */
+
+.dropdown-content {
+    display: none;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* Akhir Navbar */
+
 /* Nav 1 */
 
 .nav1 {
